@@ -1,0 +1,22 @@
+name: Issue triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  contents: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Classify issue
+        run: |
+          echo "Triaging: ${{ github.event.issue.title }}"
+          if echo "${{ github.event.issue.title }}" | grep -qi bug; then
+            gh issue edit ${{ github.event.issue.number }} --add-label bug
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
